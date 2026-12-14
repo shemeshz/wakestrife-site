@@ -1,46 +1,69 @@
 ---
 import { Image } from 'astro:assets';
+import burst from '../assets/burst.jpg';
+import hall from '../assets/hall.jpg';
 import sanctuary from '../assets/map_sanctuary.jpg';
 import bridge from '../assets/map_broken_bridge.jpg';
 
-const modes = [
-  { name: 'Relay', sub: 'Signature · 5v5 · rounds', text: 'Clear the horde, take the seed, climb the tower.' },
-  { name: 'Rotating Control', sub: 'Tactical · 5v5 · rounds', text: 'Control zones that move. Read the rotation before the other team does.' },
-  { name: 'Capture the Flag', sub: 'Classic · 5v5', text: 'The mode flight was made for.' },
+const big = [
+  { img: burst, name: 'Relay', sub: 'Signature mode · 5v5 · rounds', text: 'Clear the horde, wake the seed, carry it up the tower.', alt: 'The seed bursts free in a ring of stone and mist', accent: 'mint' },
+  { img: hall, name: 'Rotating Control', sub: 'Tactical · 5v5 · rounds · ranked', text: 'Control zones that move. Read the rotation before the other team does.', alt: 'A Keeper walks a pillared hall beneath ancient murals', accent: 'gold' },
+];
+const small = [
+  { name: 'Co-op Horde', sub: 'In development · co-op', text: 'Your team against the Frayed, with its own leaderboard and ranking.', soon: true },
   { name: 'Team Deathmatch', sub: 'Casual · 5v5', text: 'Pure fights and fast respawns.' },
   { name: 'Deathmatch', sub: 'Free-for-all · up to 10', text: 'Aim and movement, nothing else.' },
-  { name: 'Skirmish', sub: 'Offline · bots', text: 'A full match against bots, any time, no one else needed.' },
+  { name: 'Skirmish', sub: 'Offline · bots', text: 'A full match against bots, any time.' },
 ];
 const maps = [
   { img: sanctuary, name: 'Sanctuary', alt: 'Painted map art of Sanctuary: dark slate ruins around a lit node with golden branches' },
   { img: bridge, name: 'Broken Bridge', alt: 'Painted map art of Broken Bridge: a warm ruined bridge with floating huts and a ring' },
 ];
 ---
-<section id="modes" class="band">
+<section id="modes" class="band modes">
   <div class="wrap">
-    <h2>Modes and maps</h2>
-    <p class="lead">One core, several ways to play: a tactical mode for ranked play, the classics, and a mode no other game has.</p>
-    <ul class="modes">
-      {modes.map((m, i) => (
-        <li class={i === 0 ? 'hl' : ''}><h3>{m.name}</h3><p class="sub">{m.sub}</p><p>{m.text}</p></li>
+    <p class="eyebrow">Modes and maps</p>
+    <h2>One core.<br />Many ways to fight.</h2>
+    <div class="big">
+      {big.map((m) => (
+        <article class={`tile rise ${m.accent}`}>
+          <Image src={m.img} alt={m.alt} widths={[640, 1200]} sizes="(max-width: 900px) 100vw, 620px" />
+          <div class="over"><p class="sub">{m.sub}</p><h3>{m.name}</h3><p>{m.text}</p></div>
+        </article>
       ))}
+    </div>
+    <ul class="small">
+      {small.map((m) => (<li class={`rise ${'soon' in m ? 'soon' : ''}`}><h3>{m.name}</h3><p class="sub">{m.sub}</p><p>{m.text}</p></li>))}
     </ul>
     <div class="maps">
       {maps.map((m) => (
-        <figure><Image src={m.img} alt={m.alt} widths={[400, 768]} sizes="(max-width: 760px) 100vw, 600px" /><figcaption>{m.name}</figcaption></figure>
+        <figure class="rise"><Image src={m.img} alt={m.alt} widths={[400, 768]} sizes="(max-width: 760px) 100vw, 620px" /><figcaption>{m.name}</figcaption></figure>
       ))}
     </div>
   </div>
 </section>
 
 <style>
-  .modes { list-style: none; padding: 0; margin: 32px 0 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
-  .modes li { padding: 20px 22px 6px; border-radius: 12px; border: 1px solid var(--line); background: rgb(255 255 255 / .03); }
-  .modes li.hl { border-color: var(--mint); background: rgb(111 227 200 / .08); }
-  .sub { color: var(--gold); font-size: 14px; margin-bottom: 6px; }
-  .modes p:last-child { color: var(--muted); }
+  .modes { background: var(--bg-2); }
+  .big { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 20px; margin-top: 40px; }
+  .tile { position: relative; border-radius: 6px; overflow: hidden; min-height: 380px; display: grid; align-items: end; box-shadow: 0 0 0 1px var(--line); }
+  .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+  .tile:hover img { transform: scale(1.05); }
+  .tile::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgb(8 10 15 / .95) 0%, rgb(8 10 15 / .55) 40%, transparent 75%); }
+  .tile.mint { box-shadow: 0 0 0 1px rgb(111 227 200 / .5), 0 20px 60px -30px rgb(111 227 200 / .6); }
+  .over { position: relative; z-index: 2; padding: 26px 28px 12px; }
+  .over h3 { font: 700 clamp(36px, 4vw, 50px)/1 var(--display); margin-bottom: 8px; }
+  .over p:last-child { color: #c9ced7; }
+  .sub { font: 600 14px var(--head); margin-bottom: 6px; }
+  .mint .sub { color: var(--mint); } .gold .sub, .small .sub { color: var(--gold); }
+  .small { list-style: none; padding: 0; margin: 20px 0 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px; }
+  .small li { padding: 22px 24px 8px; border-radius: 6px; background: var(--bg-3); box-shadow: 0 0 0 1px var(--line); }
+  .small li.soon { background: linear-gradient(160deg, rgb(111 227 200 / .1), var(--bg-3) 60%); box-shadow: 0 0 0 1px rgb(111 227 200 / .3); }
+  .small li.soon .sub { color: var(--mint); }
+  .small h3 { font: 700 30px/1 var(--display); margin-bottom: 6px; }
+  .small p:last-child { color: var(--muted); }
   .maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; }
-  figure { margin: 0; }
-  figure img { border-radius: 12px; aspect-ratio: 768 / 340; object-fit: cover; }
-  figcaption { font: 600 17px var(--head); margin-top: 10px; }
+  figure { margin: 0; position: relative; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+  figure img { width: 100%; aspect-ratio: 768 / 340; object-fit: cover; }
+  figcaption { position: absolute; left: 0; bottom: 0; padding: 14px 18px; font: 700 26px/1 var(--display); text-shadow: 0 2px 12px rgb(0 0 0 / .8); }
 </style>

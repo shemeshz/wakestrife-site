@@ -5,35 +5,48 @@ import slide from '../assets/slide.jpg';
 import settler from '../assets/settler.jpg';
 
 const items = [
-  { img: flight, alt: 'A Runner flies across a chasm on a burst of Wake light',
+  { img: flight, alt: 'A Runner flies across a chasm on a burst of Wake light', label: 'Movement',
     title: 'Fly with the Wake',
-    text: 'Jet, double jump, wall-jump and Bloom-jump with 360° mouse aim. Wake fuel is limited and refills on the ground, so height is a choice and a risk.' },
-  { img: slide, alt: 'A Runner slides low across a stone floor, the seed glowing at their chest',
+    text: 'Jet, double jump, wall-jump and Bloom-jump, with full 360° mouse aim. Wake fuel is limited and refills only on the ground, so every climb is a choice and every height is information.' },
+  { img: slide, alt: 'A Runner slides low across a stone floor, the seed glowing at their chest', label: 'Combat',
     title: 'Fight in rounds',
-    text: 'Buy phase, money and lethal duels. Every round is a team decision: where to push, what to buy, and when to rotate.' },
-  { img: settler, alt: 'A hooded Runner crouches on a ruined ledge above a city',
+    text: 'A buy phase, money that carries over and duels that end fast. Every round is a team decision: where to push, what to buy, and when to rotate.' },
+  { img: settler, alt: 'A hooded Runner crouches on a ruined ledge above a city', label: 'Teamwork',
     title: 'Win as a team',
-    text: 'Five against five. Where your team is, and when, matters more than any one duel. The server decides every hit; no pay-to-win, ever.' },
+    text: 'Five against five. Where your team is, and when, matters more than any one duel. The server decides every hit, everyone sees the same map, and nothing is for sale that wins fights.' },
 ];
 ---
-<section class="band">
+<section class="band plays">
   <div class="wrap">
-    <h2>How it plays</h2>
+    <p class="eyebrow">How it plays</p>
+    <h2>Easy to read.<br />Hard to master.</h2>
     <p class="lead">Fast flight, the stakes of a round-based tactical shooter, and a world that tells its story through ruins.</p>
-    <div class="grid">
-      {items.map((i) => (
-        <article>
-          <Image src={i.img} alt={i.alt} widths={[480, 800]} sizes="(max-width: 760px) 100vw, 400px" />
+  </div>
+  <div class="wrap rows">
+    {items.map((i, n) => (
+      <article class={`row rise ${n % 2 ? 'flip' : ''}`}>
+        <div class="pic"><Image src={i.img} alt={i.alt} widths={[640, 1100, 1600]} sizes="(max-width: 900px) 100vw, 720px" /></div>
+        <div class="txt">
+          <p class="label">{i.label}</p>
           <h3>{i.title}</h3>
           <p>{i.text}</p>
-        </article>
-      ))}
-    </div>
+        </div>
+      </article>
+    ))}
   </div>
 </section>
 
 <style>
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 28px; margin-top: 32px; }
-  article img { aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; margin-bottom: 18px; }
-  article p { color: var(--muted); }
+  .plays { background: radial-gradient(ellipse at 85% 10%, rgb(227 178 90 / .07), transparent 50%), var(--bg); }
+  .rows { display: grid; gap: clamp(48px, 7vw, 96px); margin-top: clamp(40px, 6vw, 72px); }
+  .row { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+  .row.flip .pic { order: 2; }
+  .pic { position: relative; border-radius: 6px; overflow: hidden; box-shadow: 0 30px 60px -30px rgb(0 0 0 / .9), 0 0 0 1px var(--line); }
+  .pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(8 10 15 / .35), transparent 40%); }
+  .pic img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+  .row:hover .pic img { transform: scale(1.04); }
+  .label { font: 600 14px var(--head); color: var(--gold); margin-bottom: 8px; }
+  .txt h3 { font: 700 clamp(34px, 4vw, 48px)/1 var(--display); margin-bottom: 14px; }
+  .txt p:last-child { color: var(--muted); font-size: 17px; }
+  @media (max-width: 900px) { .row { grid-template-columns: 1fr; } .row.flip .pic { order: 0; } }
 </style>

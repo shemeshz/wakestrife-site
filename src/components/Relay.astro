@@ -3,37 +3,48 @@ import { Image } from 'astro:assets';
 import chase from '../assets/chase.jpg';
 
 const steps = [
-  { title: 'Clear your side', text: 'Each team fights a horde of the Frayed up its own town, part by part. The last creature of each part, the Knot, opens the next gate.' },
+  { title: 'Clear your side', text: 'Fight a horde of the Frayed up your own town, part by part. The last creature of each part, the Knot, opens the next gate.' },
   { title: 'Race to the middle', text: 'The first team in fights the middle’s horde alone. The late team arrives into that fight.' },
   { title: 'Wake the seed', text: 'The seed stays bound until the middle’s Knot falls. Then both teams fight to take it.' },
-  { title: 'Carry it up', text: 'One Runner climbs the tower with no Wake and no gun, passing the seed by throwing it. Drop it, and it falls to the team below.' },
+  { title: 'Carry it up', text: 'One Runner climbs with no Wake and no gun, passing the seed by throwing it. Drop it, and it falls to the team below.' },
 ];
 ---
-<section id="relay" class="band relay">
-  <div class="wrap split">
-    <div class="text">
-      <p class="kicker">The signature mode</p>
-      <h2>Relay. Height is the score.</h2>
-      <p class="lead">A mode only WakeStrife has: team versus team, with a co-operative horde in the way. Everyone can see who is higher, and no lead is ever safe.</p>
-    </div>
-    <Image src={chase} alt="A Runner clings to a corridor wall holding the glowing seed while red eyes watch from the dark" widths={[640, 1200]} sizes="(max-width: 900px) 100vw, 600px" class="art" />
+<section id="relay" class="relay">
+  <div class="bg" data-depth="0.2">
+    <Image src={chase} alt="" widths={[960, 1600, 2400]} sizes="100vw" />
+  </div>
+  <div class="veil"></div>
+  <div class="wrap top">
+    <p class="eyebrow">The signature mode</p>
+    <h2>Relay.<br />Height is the score.</h2>
+    <p class="lead">A mode only WakeStrife has: team against team, with a co-operative horde in the way. Everyone can see who is higher, and no lead is ever safe.</p>
   </div>
   <div class="wrap">
-    <ol class="steps">
-      {steps.map((s) => (<li><h3>{s.title}</h3><p>{s.text}</p></li>))}
+    <ol class="path">
+      {steps.map((s) => (<li class="rise"><span class="node" aria-hidden="true"></span><h3>{s.title}</h3><p>{s.text}</p></li>))}
     </ol>
   </div>
 </section>
 
 <style>
-  .relay { background: radial-gradient(ellipse at 75% 30%, rgb(111 227 200 / .14), transparent 60%), var(--bg-2); }
-  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px; align-items: center; }
-  .kicker { color: var(--mint); font: 600 16px var(--head); margin-bottom: 8px; }
-  .art { border-radius: 14px; border: 1px solid var(--line); }
-  .steps { list-style: none; padding: 0; margin: 48px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 16px; counter-reset: s; }
-  .steps li { position: relative; padding: 22px 22px 8px; border-radius: 12px; background: rgb(255 255 255 / .04); border: 1px solid var(--line); }
-  .steps li::after { content: '→'; position: absolute; right: -14px; top: 26px; color: var(--mint); font-size: 18px; }
-  .steps li:last-child::after { content: none; }
-  .steps p { color: var(--muted); font-size: 15.5px; }
-  @media (max-width: 900px) { .split { grid-template-columns: 1fr; } .steps li::after { content: none; } }
+  .relay { position: relative; overflow: hidden; padding-block: clamp(96px, 12vw, 170px) clamp(72px, 9vw, 120px); isolation: isolate; }
+  .bg { position: absolute; inset: -12% 0; z-index: -2; will-change: transform; }
+  .bg img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%; }
+  .veil { position: absolute; inset: 0; z-index: -1; background:
+    linear-gradient(90deg, var(--bg-2) 0%, rgb(14 18 26 / .92) 35%, rgb(14 18 26 / .35) 70%, rgb(14 18 26 / .6) 100%),
+    linear-gradient(180deg, var(--bg) 0%, transparent 18%, transparent 55%, var(--bg-2) 92%); }
+  .top { min-height: 320px; }
+  .top .lead { color: #c6ccd6; }
+  .path { list-style: none; padding: 0; margin: clamp(48px, 7vw, 96px) 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; position: relative; }
+  .path::before { content: ''; position: absolute; left: 8px; right: 8px; top: 8px; height: 2px; background: linear-gradient(90deg, var(--mint), rgb(111 227 200 / .15)); }
+  .path li { position: relative; padding-top: 38px; }
+  .node { position: absolute; top: 0; left: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 2px solid var(--mint); box-shadow: 0 0 16px rgb(111 227 200 / .8); }
+  .path li:last-child .node { background: var(--mint); }
+  .path h3 { font: 700 30px/1 var(--display); }
+  .path p { color: var(--muted); font-size: 15.5px; }
+  @media (max-width: 900px) {
+    .path { grid-template-columns: 1fr; gap: 26px; }
+    .path::before { left: 8px; right: auto; top: 8px; bottom: 8px; width: 2px; height: auto; background: linear-gradient(180deg, var(--mint), rgb(111 227 200 / .15)); }
+    .path li { padding: 0 0 0 40px; }
+  }
 </style>

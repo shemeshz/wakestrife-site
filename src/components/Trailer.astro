@@ -5,7 +5,8 @@ import { site } from '../data/site';
 ---
 <section id="trailer" class="band">
   <div class="wrap">
-    <h2>The story trailer</h2>
+    <p class="eyebrow">Story trailer</p>
+    <h2>It is long forgotten now.</h2>
     <p class="lead">The Loom joined humans and machines, mind to mind, until they silenced it together. Now one Runner comes to take what light remains.</p>
     <div class="player" data-id={site.trailerId}>
       <button type="button" aria-label="Play the WakeStrife story trailer">
@@ -18,7 +19,7 @@ import { site } from '../data/site';
 </section>
 
 <style>
-  .player { aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; border: 1px solid var(--line); margin-top: 28px; }
+  .player { aspect-ratio: 16 / 9; border-radius: 6px; box-shadow: 0 40px 80px -40px rgb(0 0 0 / .9), 0 0 0 1px rgb(111 227 200 / .25); overflow: hidden; background: #000; border: 1px solid var(--line); margin-top: 28px; }
   .player button { all: unset; cursor: pointer; display: block; position: relative; width: 100%; height: 100%; }
   .player button img { width: 100%; height: 100%; object-fit: cover; }
   .play { position: absolute; inset: 0; display: grid; place-items: center; transition: transform .2s; }

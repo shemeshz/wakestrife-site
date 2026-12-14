@@ -4,7 +4,7 @@ import sun from '../assets/sun.jpg';
 import name from '../assets/shemesh_name.png';
 import { site, nav } from '../data/site';
 ---
-<header>
+<header data-header>
   <div class="wrap bar">
     <a class="brand" href="/" aria-label={`${site.studio} home`}>
       <Image src={sun} alt="" width={36} height={36} class="sun" />
@@ -18,15 +18,21 @@ import { site, nav } from '../data/site';
 </header>
 
 <style>
-  header { position: sticky; top: 0; z-index: 10; background: rgb(13 16 22 / .82); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  .bar { display: flex; align-items: center; gap: 24px; min-height: 64px; }
+  header { position: fixed; inset: 0 0 auto; z-index: 20; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
+  header.solid { background: rgb(8 10 15 / .86); backdrop-filter: blur(12px); border-color: var(--line); }
+  .bar { display: flex; align-items: center; gap: 28px; min-height: 70px; }
   .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-inline-end: auto; }
-  .sun { border-radius: 50%; }
-  .name { opacity: .9; }
-  nav { display: flex; gap: 22px; }
-  nav a { text-decoration: none; color: var(--muted); font: 500 15px var(--head); }
-  nav a:hover { color: var(--ink); }
-  .small { min-height: 40px; padding: 0 16px; font-size: 14px; }
-  @media (max-width: 760px) { nav { display: none; } }
+  .sun { border-radius: 50%; box-shadow: 0 0 18px rgb(227 178 90 / .35); }
+  nav { display: flex; gap: 26px; }
+  nav a { text-decoration: none; color: rgb(241 235 223 / .78); font: 500 15px var(--head); position: relative; padding-block: 6px; }
+  nav a::after { content: ''; position: absolute; left: 0; right: 100%; bottom: 0; height: 2px; background: var(--mint); transition: right .25s; }
+  nav a:hover { color: var(--ink); } nav a:hover::after { right: 0; }
+  .small { min-height: 42px; padding: 0 18px; font-size: 14px; }
+  @media (max-width: 780px) { nav { display: none; } }
   @media (max-width: 420px) { .name { display: none; } }
 </style>
+<script>
+  const h = document.querySelector('[data-header]');
+  const set = () => h?.classList.toggle('solid', scrollY > 40);
+  addEventListener('scroll', set, { passive: true }); set();
+</script>

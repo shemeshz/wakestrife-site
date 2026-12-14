@@ -24,6 +24,9 @@ const poster = await getImage({ src: overlook, width: 1600, format: 'webp' });
     </div>
     <p class="meta">Coming to Steam · Windows PC · 5v5 online and offline bots</p>
   </div>
+  <a class="cue" href="#trailer" aria-label="Scroll to the trailer"><span></span></a>
+  <div hidden>
+  </div>
 </section>
 
 <style>
@@ -31,14 +34,18 @@ const poster = await getImage({ src: overlook, width: 1600, format: 'webp' });
   .media { position: absolute; inset: -6% 0; will-change: transform; }
   .still, .loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
   .motes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(13 16 22 / .2) 0%, rgb(13 16 22 / .2) 40%, var(--bg) 100%); }
+  .shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 75%, rgb(8 10 15 / .55), transparent 60%), linear-gradient(180deg, rgb(8 10 15 / .45) 0%, transparent 22%, transparent 45%, var(--bg) 100%); }
   .inner { position: relative; padding-block: 120px 64px; will-change: transform; }
   h1 { margin: 0 0 12px; }
   .logo { width: min(720px, 88vw); filter: drop-shadow(0 6px 24px rgb(0 0 0 / .6)); animation: rise 1.2s cubic-bezier(.2,.7,.2,1) both; }
-  .tag { font: 500 clamp(20px, 2.4vw, 28px)/1.2 var(--head); color: var(--mint); margin-bottom: 10px; text-shadow: 0 0 18px rgb(111 227 200 / .35); animation: rise 1.2s .15s cubic-bezier(.2,.7,.2,1) both; }
+  .tag { font: 700 clamp(26px, 3.4vw, 40px)/1.05 var(--display); color: var(--mint); margin-bottom: 10px; text-shadow: 0 0 18px rgb(111 227 200 / .35); animation: rise 1.2s .15s cubic-bezier(.2,.7,.2,1) both; }
   .pitch { font-size: clamp(17px, 1.6vw, 20px); max-width: 52ch; text-shadow: 0 2px 12px rgb(0 0 0 / .7); animation: rise 1.2s .25s cubic-bezier(.2,.7,.2,1) both; }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 18px; animation: rise 1.2s .35s cubic-bezier(.2,.7,.2,1) both; }
   .meta { color: var(--muted); font-size: 15px; margin: 0; }
+.cue { position: absolute; left: 50%; bottom: 22px; width: 26px; height: 42px; border: 2px solid rgb(241 235 223 / .4); border-radius: 14px; transform: translateX(-50%); }
+  .cue span { position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--mint); animation: cue 1.8s infinite; }
+  @keyframes cue { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
+  @media (max-width: 700px) { .cue { display: none; } }
   @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
   @media (prefers-reduced-motion: reduce) { .loop, .motes { display: none; } }
 </style>

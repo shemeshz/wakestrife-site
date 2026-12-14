@@ -1,13 +1,17 @@
 ---
+import { Image } from 'astro:assets';
+import ledge from '../assets/ledge.jpg';
 import { site } from '../data/site';
 ---
-<section id="join" class="band join">
+<section id="join" class="join">
+  <div class="bg" data-depth="0.08"><Image src={ledge} alt="" widths={[960, 1600, 2400]} sizes="100vw" /></div>
+  <div class="veil"></div>
   <div class="wrap box">
-    <h2>Fly with us before launch</h2>
+    <h2>Fly with us<br />before launch.</h2>
     <p class="lead">Playtest nights, devlogs and the first news about the Steam page happen on Discord.</p>
     <div class="cta">
       <a class="btn primary" href={site.discord} rel="noopener">Join the Discord</a>
-      <a class="btn" href={site.youtube} rel="noopener">YouTube</a>
+      <a class="btn" href={site.youtube} rel="noopener">Watch on YouTube</a>
       <span class="btn ghost" aria-disabled="true">Steam page coming soon</span>
     </div>
     <ul class="facts">
@@ -17,11 +21,19 @@ import { site } from '../data/site';
 </section>
 
 <style>
-  .join { background: linear-gradient(180deg, var(--bg-2), var(--bg)); }
-  .box { text-align: center; }
-  .box p { margin-inline: auto; }
-  .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 26px 0 30px; }
+  .join { position: relative; overflow: hidden; isolation: isolate; padding-block: clamp(110px, 14vw, 200px); }
+  .bg { position: absolute; inset: -8% 0; z-index: -2; will-change: transform; }
+  .bg img { width: 100%; height: 100%; object-fit: cover; object-position: 25% 15%; }
+  .veil { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(8 10 15 / .15) 0%, rgb(8 10 15 / .65) 45%, rgb(8 10 15 / .92) 75%), linear-gradient(180deg, var(--bg) 0%, transparent 20%, transparent 80%, var(--bg) 100%); }
+  .box { display: grid; justify-items: end; text-align: right; }
+  .box p { margin-inline-start: auto; max-width: 44ch; }
+  .cta { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; margin: 26px 0 30px; }
   .ghost { opacity: .6; cursor: default; }
-  .facts { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; color: var(--muted); font-size: 15px; }
+  .ghost:hover { transform: none; background: rgb(255 255 255 / .06); }
+  .facts { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px 24px; color: var(--muted); font-size: 15px; }
   .facts li::before { content: '◆'; color: var(--mint); font-size: 10px; margin-inline-end: 8px; vertical-align: 2px; }
+  @media (max-width: 760px) {
+    .veil { background: linear-gradient(180deg, var(--bg) 0%, rgb(8 10 15 / .55) 30%, rgb(8 10 15 / .85) 100%); }
+    .box { justify-items: start; text-align: left; } .box p { margin-inline-start: 0; } .cta, .facts { justify-content: flex-start; }
+  }
 </style>
