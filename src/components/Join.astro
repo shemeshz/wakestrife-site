@@ -1,0 +1,27 @@
+---
+import { site } from '../data/site';
+---
+<section id="join" class="band join">
+  <div class="wrap box">
+    <h2>Fly with us before launch</h2>
+    <p class="lead">Playtest nights, devlogs and the first news about the Steam page happen on Discord.</p>
+    <div class="cta">
+      <a class="btn primary" href={site.discord} rel="noopener">Join the Discord</a>
+      <a class="btn" href={site.youtube} rel="noopener">YouTube</a>
+      <span class="btn ghost" aria-disabled="true">Steam page coming soon</span>
+    </div>
+    <ul class="facts">
+      <li>Windows PC</li><li>Mouse and keyboard</li><li>One-time price, no pay-to-win</li><li>Online 5v5 and offline bots</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .join { background: linear-gradient(180deg, var(--bg-2), var(--bg)); }
+  .box { text-align: center; }
+  .box p { margin-inline: auto; }
+  .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 26px 0 30px; }
+  .ghost { opacity: .6; cursor: default; }
+  .facts { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; color: var(--muted); font-size: 15px; }
+  .facts li::before { content: '◆'; color: var(--mint); font-size: 10px; margin-inline-end: 8px; vertical-align: 2px; }
+</style>

@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import flight from '../assets/flight.jpg';
+import slide from '../assets/slide.jpg';
+import settler from '../assets/settler.jpg';
+
+const items = [
+  { img: flight, alt: 'A Runner flies across a chasm on a burst of Wake light',
+    title: 'Fly with the Wake',
+    text: 'Jet, double jump, wall-jump and Bloom-jump with 360° mouse aim. Wake fuel is limited and refills on the ground, so height is a choice and a risk.' },
+  { img: slide, alt: 'A Runner slides low across a stone floor, the seed glowing at their chest',
+    title: 'Fight in rounds',
+    text: 'Buy phase, money and lethal duels. Every round is a team decision: where to push, what to buy, and when to rotate.' },
+  { img: settler, alt: 'A hooded Runner crouches on a ruined ledge above a city',
+    title: 'Win as a team',
+    text: 'Five against five. Where your team is, and when, matters more than any one duel. The server decides every hit; no pay-to-win, ever.' },
+];
+---
+<section class="band">
+  <div class="wrap">
+    <h2>How it plays</h2>
+    <p class="lead">The flight of Soldat, the stakes of a round-based tactical shooter, and a world that tells its story through ruins.</p>
+    <div class="grid">
+      {items.map((i) => (
+        <article>
+          <Image src={i.img} alt={i.alt} widths={[480, 800]} sizes="(max-width: 760px) 100vw, 400px" />
+          <h3>{i.title}</h3>
+          <p>{i.text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 28px; margin-top: 32px; }
+  article img { aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; margin-bottom: 18px; }
+  article p { color: var(--muted); }
+</style>

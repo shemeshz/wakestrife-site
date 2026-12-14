@@ -1,0 +1,39 @@
+---
+import '@fontsource/outfit/500.css';
+import '@fontsource/outfit/600.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/600.css';
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props { title?: string; description?: string }
+const {
+  title = `${site.game} | A competitive 2D team shooter by ${site.studio}`,
+  description = 'WakeStrife is a competitive 2D side-scrolling team shooter: fly with the Wake, fight in tactical rounds, and carry the seed in Relay. Coming to Steam.',
+} = Astro.props;
+const og = new URL('/og.jpg', site.url).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={site.url} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0d1016" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.studio} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={site.url} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={og} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

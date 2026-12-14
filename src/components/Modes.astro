@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import sanctuary from '../assets/map_sanctuary.jpg';
+import bridge from '../assets/map_broken_bridge.jpg';
+
+const modes = [
+  { name: 'Relay', sub: 'Signature · 5v5 · rounds', text: 'Clear the horde, take the seed, climb the tower.' },
+  { name: 'Rotating Control', sub: 'Tactical · 5v5 · rounds', text: 'Control zones that move. Read the rotation before the other team does.' },
+  { name: 'Capture the Flag', sub: 'Classic · 5v5', text: 'The mode flight was made for.' },
+  { name: 'Team Deathmatch', sub: 'Casual · 5v5', text: 'Pure fights and fast respawns.' },
+  { name: 'Deathmatch', sub: 'Free-for-all · up to 10', text: 'Aim and movement, nothing else.' },
+  { name: 'Skirmish', sub: 'Offline · bots', text: 'A full match against bots, any time, no one else needed.' },
+];
+const maps = [
+  { img: sanctuary, name: 'Sanctuary', alt: 'Painted map art of Sanctuary: dark slate ruins around a lit node with golden branches' },
+  { img: bridge, name: 'Broken Bridge', alt: 'Painted map art of Broken Bridge: a warm ruined bridge with floating huts and a ring' },
+];
+---
+<section id="modes" class="band">
+  <div class="wrap">
+    <h2>Modes and maps</h2>
+    <p class="lead">One core, several ways to play: a tactical mode for ranked play, the classics, and a mode no other game has.</p>
+    <ul class="modes">
+      {modes.map((m, i) => (
+        <li class={i === 0 ? 'hl' : ''}><h3>{m.name}</h3><p class="sub">{m.sub}</p><p>{m.text}</p></li>
+      ))}
+    </ul>
+    <div class="maps">
+      {maps.map((m) => (
+        <figure><Image src={m.img} alt={m.alt} widths={[400, 768]} sizes="(max-width: 760px) 100vw, 600px" /><figcaption>{m.name}</figcaption></figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .modes { list-style: none; padding: 0; margin: 32px 0 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+  .modes li { padding: 20px 22px 6px; border-radius: 12px; border: 1px solid var(--line); background: rgb(255 255 255 / .03); }
+  .modes li.hl { border-color: var(--mint); background: rgb(111 227 200 / .08); }
+  .sub { color: var(--gold); font-size: 14px; margin-bottom: 6px; }
+  .modes p:last-child { color: var(--muted); }
+  .maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; }
+  figure { margin: 0; }
+  figure img { border-radius: 12px; aspect-ratio: 768 / 340; object-fit: cover; }
+  figcaption { font: 600 17px var(--head); margin-top: 10px; }
+</style>

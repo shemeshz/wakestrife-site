@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import overlook from '../assets/overlook.jpg';
+import logo from '../assets/logo_wakestrife.png';
+import { site } from '../data/site';
+---
+<section class="hero">
+  <Image src={overlook} alt="A Runner beside a campfire on a cliff ledge, looking across waterfalls at a ruined tower and a beam of light" class="bg" widths={[960, 1600, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
+  <div class="shade"></div>
+  <div class="wrap inner">
+    <h1><Image src={logo} alt={site.game} width={720} class="logo" loading="eager" /></h1>
+    <p class="tag">{site.tagline}</p>
+    <p class="pitch">A competitive 2D team shooter. Fly with the Wake, fight in rounds, and carry the seed through a painted, dying world.</p>
+    <div class="cta">
+      <a class="btn primary" href={site.discord} rel="noopener">Join the Discord</a>
+      <a class="btn" href="#trailer">Watch the trailer</a>
+    </div>
+    <p class="meta">Coming to Steam · Windows PC · 5v5 online and offline bots</p>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; min-height: min(92svh, 860px); display: grid; align-items: end; overflow: hidden; }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(13 16 22 / .15) 0%, rgb(13 16 22 / .25) 45%, var(--bg) 100%); }
+  .inner { position: relative; padding-block: 120px 64px; }
+  h1 { margin: 0 0 12px; }
+  .logo { width: min(720px, 88vw); filter: drop-shadow(0 6px 24px rgb(0 0 0 / .6)); }
+  .tag { font: 500 clamp(20px, 2.4vw, 28px)/1.2 var(--head); color: var(--mint); margin-bottom: 10px; }
+  .pitch { font-size: clamp(17px, 1.6vw, 20px); max-width: 52ch; text-shadow: 0 2px 12px rgb(0 0 0 / .7); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 18px; }
+  .meta { color: var(--muted); font-size: 15px; margin: 0; }
+</style>

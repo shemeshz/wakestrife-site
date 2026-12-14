@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import sun from '../assets/sun.jpg';
+import name from '../assets/shemesh_name.png';
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+const contacts = [
+  { label: 'General', mail: site.email.hello },
+  { label: 'Press and creators', mail: site.email.press },
+  { label: 'Bugs and support', mail: site.email.support },
+];
+---
+<footer>
+  <div class="wrap cols">
+    <div class="brand">
+      <Image src={sun} alt="" width={56} height={56} class="sun" />
+      <div><Image src={name} alt={site.studio} width={150} /><p>Legacy, reborn.</p></div>
+    </div>
+    <ul class="contact">
+      {contacts.map((c) => (<li><span>{c.label}</span><a href={`mailto:${c.mail}`}>{c.mail}</a></li>))}
+    </ul>
+    <ul class="links">
+      <li><a href={site.discord} rel="noopener">Discord</a></li>
+      <li><a href={site.youtube} rel="noopener">YouTube</a></li>
+    </ul>
+  </div>
+  <p class="wrap copy">© {year} {site.studio}. All rights reserved.</p>
+</footer>
+
+<style>
+  footer { border-top: 1px solid var(--line); padding-block: 48px 28px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 32px; align-items: start; }
+  .brand { display: flex; gap: 14px; align-items: center; }
+  .brand p { color: var(--muted); font-size: 14px; margin: 6px 0 0; }
+  .sun { border-radius: 50%; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .contact span { display: block; color: var(--muted); font-size: 13px; }
+  .contact a, .links a { text-decoration: none; }
+  .contact a:hover, .links a:hover { color: var(--mint); }
+  .copy { color: var(--muted); font-size: 13px; margin-top: 36px; }
+</style>

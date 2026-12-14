@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import chase from '../assets/chase.jpg';
+
+const steps = [
+  { title: 'Clear your side', text: 'Each team fights a horde of the Frayed up its own town, part by part. The last creature of each part, the Knot, opens the next gate.' },
+  { title: 'Race to the middle', text: 'The first team in fights the middle’s horde alone. The late team arrives into that fight.' },
+  { title: 'Wake the seed', text: 'The seed stays bound until the middle’s Knot falls. Then both teams fight to take it.' },
+  { title: 'Carry it up', text: 'One Runner climbs the tower with no Wake and no gun, passing the seed by throwing it. Drop it, and it falls to the team below.' },
+];
+---
+<section id="relay" class="band relay">
+  <div class="wrap split">
+    <div class="text">
+      <p class="kicker">The signature mode</p>
+      <h2>Relay. Height is the score.</h2>
+      <p class="lead">A mode only WakeStrife has: team versus team, with a co-operative horde in the way. Everyone can see who is higher, and no lead is ever safe.</p>
+    </div>
+    <Image src={chase} alt="A Runner clings to a corridor wall holding the glowing seed while red eyes watch from the dark" widths={[640, 1200]} sizes="(max-width: 900px) 100vw, 600px" class="art" />
+  </div>
+  <div class="wrap">
+    <ol class="steps">
+      {steps.map((s) => (<li><h3>{s.title}</h3><p>{s.text}</p></li>))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .relay { background: radial-gradient(ellipse at 75% 30%, rgb(111 227 200 / .14), transparent 60%), var(--bg-2); }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px; align-items: center; }
+  .kicker { color: var(--mint); font: 600 16px var(--head); margin-bottom: 8px; }
+  .art { border-radius: 14px; border: 1px solid var(--line); }
+  .steps { list-style: none; padding: 0; margin: 48px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 16px; counter-reset: s; }
+  .steps li { position: relative; padding: 22px 22px 8px; border-radius: 12px; background: rgb(255 255 255 / .04); border: 1px solid var(--line); }
+  .steps li::after { content: '→'; position: absolute; right: -14px; top: 26px; color: var(--mint); font-size: 18px; }
+  .steps li:last-child::after { content: none; }
+  .steps p { color: var(--muted); font-size: 15.5px; }
+  @media (max-width: 900px) { .split { grid-template-columns: 1fr; } .steps li::after { content: none; } }
+</style>

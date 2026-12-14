@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import settler from '../assets/settler.jpg';
+import keeper from '../assets/keeper.jpg';
+
+const factions = [
+  { img: settler, name: 'The Settlers', alt: 'A Settler Runner in a pale blue hood crouches on a ledge',
+    text: 'Humans living inside forgotten machine structures. They believe the machines caused the fall, and they draw the Wake to keep their people alive.' },
+  { img: keeper, name: 'The Keepers', alt: 'A Keeper Runner in a crimson hood with a brass mask',
+    text: 'Ancient machines built to maintain the old world, awake again. They believe humanity abandoned its duty, and they guard the Loom’s nodes to keep it whole.' },
+];
+---
+<section id="world" class="band world">
+  <div class="wrap">
+    <h2>A world that ended once already</h2>
+    <p class="lead">Long ago a civilization of humans and machines joined its minds through the Loom. It grew too deep, and its makers silenced it themselves. The Loom is silent, not empty: its energy still leaks from broken conduits as the Wake, and those who carry it, the Runners, move in ways no ordinary body can.</p>
+    <div class="grid">
+      {factions.map((f) => (
+        <article>
+          <Image src={f.img} alt={f.alt} widths={[600, 1000]} sizes="(max-width: 760px) 100vw, 600px" />
+          <div class="txt"><h3>{f.name}</h3><p>{f.text}</p></div>
+        </article>
+      ))}
+    </div>
+    <p class="note">Both hold evidence. Neither holds the truth.</p>
+  </div>
+</section>
+
+<style>
+  .world { background: var(--bg-2); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px; margin-top: 32px; }
+  article { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--bg); }
+  article img { aspect-ratio: 16 / 9; object-fit: cover; }
+  .txt { padding: 22px 24px 8px; }
+  .txt p { color: var(--muted); }
+  .note { margin-top: 28px; font: 500 20px var(--head); color: var(--gold); }
+</style>
