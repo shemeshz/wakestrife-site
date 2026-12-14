@@ -1,0 +1,22 @@
+---
+// One small script for every [data-depth] layer: moves it against the scroll by depth × offset.
+---
+<script>
+  const els = [...document.querySelectorAll<HTMLElement>('[data-depth]')];
+  if (els.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const vh = innerHeight;
+      for (const el of els) {
+        const box = (el.parentElement ?? el).getBoundingClientRect();
+        if (box.bottom < -200 || box.top > vh + 200) continue;
+        const off = box.top + box.height / 2 - vh / 2;
+        el.style.transform = `translate3d(0, ${(-off * Number(el.dataset.depth)).toFixed(1)}px, 0)`;
+      }
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+</script>

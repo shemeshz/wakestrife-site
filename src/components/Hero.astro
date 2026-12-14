@@ -1,13 +1,20 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import overlook from '../assets/overlook.jpg';
 import logo from '../assets/logo_wakestrife.png';
 import { site } from '../data/site';
+const poster = await getImage({ src: overlook, width: 1600, format: 'webp' });
 ---
-<section class="hero">
-  <Image src={overlook} alt="A Runner beside a campfire on a cliff ledge, looking across waterfalls at a ruined tower and a beam of light" class="bg" widths={[960, 1600, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
+<section class="hero" data-hero>
+  <div class="media" data-depth="0.35">
+    <Image src={overlook} alt="" class="still" widths={[960, 1600, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <video class="loop" autoplay muted loop playsinline preload="auto" poster={poster.src} aria-hidden="true">
+      <source src="/video/overlook_loop.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <canvas class="motes" aria-hidden="true"></canvas>
   <div class="shade"></div>
-  <div class="wrap inner">
+  <div class="wrap inner" data-depth="-0.12">
     <h1><Image src={logo} alt={site.game} width={720} class="logo" loading="eager" /></h1>
     <p class="tag">{site.tagline}</p>
     <p class="pitch">A competitive 2D team shooter. Fly with the Wake, fight in rounds, and carry the seed through a painted, dying world.</p>
@@ -20,14 +27,50 @@ import { site } from '../data/site';
 </section>
 
 <style>
-  .hero { position: relative; min-height: min(92svh, 860px); display: grid; align-items: end; overflow: hidden; }
-  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-  .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(13 16 22 / .15) 0%, rgb(13 16 22 / .25) 45%, var(--bg) 100%); }
-  .inner { position: relative; padding-block: 120px 64px; }
+  .hero { position: relative; min-height: min(94svh, 900px); display: grid; align-items: end; overflow: hidden; isolation: isolate; }
+  .media { position: absolute; inset: -6% 0; will-change: transform; }
+  .still, .loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  .motes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(13 16 22 / .2) 0%, rgb(13 16 22 / .2) 40%, var(--bg) 100%); }
+  .inner { position: relative; padding-block: 120px 64px; will-change: transform; }
   h1 { margin: 0 0 12px; }
-  .logo { width: min(720px, 88vw); filter: drop-shadow(0 6px 24px rgb(0 0 0 / .6)); }
-  .tag { font: 500 clamp(20px, 2.4vw, 28px)/1.2 var(--head); color: var(--mint); margin-bottom: 10px; }
-  .pitch { font-size: clamp(17px, 1.6vw, 20px); max-width: 52ch; text-shadow: 0 2px 12px rgb(0 0 0 / .7); }
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 18px; }
+  .logo { width: min(720px, 88vw); filter: drop-shadow(0 6px 24px rgb(0 0 0 / .6)); animation: rise 1.2s cubic-bezier(.2,.7,.2,1) both; }
+  .tag { font: 500 clamp(20px, 2.4vw, 28px)/1.2 var(--head); color: var(--mint); margin-bottom: 10px; text-shadow: 0 0 18px rgb(111 227 200 / .35); animation: rise 1.2s .15s cubic-bezier(.2,.7,.2,1) both; }
+  .pitch { font-size: clamp(17px, 1.6vw, 20px); max-width: 52ch; text-shadow: 0 2px 12px rgb(0 0 0 / .7); animation: rise 1.2s .25s cubic-bezier(.2,.7,.2,1) both; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 18px; animation: rise 1.2s .35s cubic-bezier(.2,.7,.2,1) both; }
   .meta { color: var(--muted); font-size: 15px; margin: 0; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  @media (prefers-reduced-motion: reduce) { .loop, .motes { display: none; } }
 </style>
+
+<script>
+  // Wake motes: soft mint sparks rising from the chasm. Paused when the hero is off screen.
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const cv = hero?.querySelector<HTMLCanvasElement>('.motes');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (hero && cv && !still) {
+    const ctx = cv.getContext('2d')!;
+    let w = 0, h = 0, run = true, dpr = Math.min(devicePixelRatio || 1, 2);
+    type M = { x: number; y: number; r: number; v: number; d: number; a: number; p: number };
+    let ms: M[] = [];
+    const spawn = (y?: number): M => ({ x: Math.random() * w, y: y ?? h + 10, r: 0.6 + Math.random() * 2.2,
+      v: 0.15 + Math.random() * 0.55, d: (Math.random() - 0.5) * 0.3, a: 0.25 + Math.random() * 0.6, p: Math.random() * 6.28 });
+    const size = () => { w = cv.clientWidth; h = cv.clientHeight; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ms = Array.from({ length: Math.round(Math.min(90, w / 16)) }, () => spawn(Math.random() * h)); };
+    const tick = (t: number) => {
+      if (!run) return;
+      ctx.clearRect(0, 0, w, h);
+      for (const m of ms) {
+        m.y -= m.v; m.x += m.d + Math.sin(t / 1400 + m.p) * 0.15;
+        if (m.y < -10) Object.assign(m, spawn());
+        const fl = m.a * (0.6 + 0.4 * Math.sin(t / 500 + m.p));
+        ctx.beginPath(); ctx.fillStyle = `rgba(140,240,215,${fl})`; ctx.shadowColor = 'rgba(111,227,200,.9)'; ctx.shadowBlur = 8;
+        ctx.arc(m.x, m.y, m.r, 0, 6.283); ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    };
+    const ro = new ResizeObserver(size); ro.observe(cv);
+    const io = new IntersectionObserver(([e]) => { run = e.isIntersecting; if (run) requestAnimationFrame(tick); });
+    io.observe(hero);
+  }
+</script>
