@@ -1,14 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import sun from '../assets/sun.jpg';
-import name from '../assets/shemesh_name.png';
+import Wordmark from '../assets/shemesh_name.svg';
 import { site, nav } from '../data/site';
 ---
 <header data-header>
   <div class="wrap bar">
     <a class="brand" href="/" aria-label={`${site.studio} home`}>
-      <Image src={sun} alt="" width={36} height={36} class="sun" />
-      <Image src={name} alt={site.studio} width={124} class="name" />
+      <Image src={sun} alt="" width={36} height={36} densities={[1, 2, 3]} class="sun" />
+      <Wordmark class="name" width="124" height="21" role="img" aria-label={site.studio} />
     </a>
     <nav aria-label="Sections">
       {nav.map((n) => <a href={n.href}>{n.label}</a>)}
@@ -29,6 +29,7 @@ import { site, nav } from '../data/site';
   nav a:hover { color: var(--ink); } nav a:hover::after { right: 0; }
   .small { min-height: 42px; padding: 0 18px; font-size: 14px; }
   @media (max-width: 780px) { nav { display: none; } }
+  .name { display: block; height: auto; color: #cfc6b6; stroke-width: 4px; }
   @media (max-width: 420px) { .name { display: none; } }
 </style>
 <script>

@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import sun from '../assets/sun.jpg';
-import name from '../assets/shemesh_name.png';
+import Wordmark from '../assets/shemesh_name.svg';
 import { site } from '../data/site';
 const year = new Date().getFullYear();
 const contacts = [
@@ -13,8 +13,8 @@ const contacts = [
 <footer>
   <div class="wrap cols">
     <div class="brand">
-      <Image src={sun} alt="" width={56} height={56} class="sun" />
-      <div><Image src={name} alt={site.studio} width={150} /><p>Legacy, reborn.</p></div>
+      <Image src={sun} alt="" width={56} height={56} densities={[1, 2, 3]} class="sun" />
+      <div><Wordmark class="name" width="150" height="26" role="img" aria-label={site.studio} /><p>Legacy, reborn.</p></div>
     </div>
     <ul class="contact">
       {contacts.map((c) => (<li><span>{c.label}</span><a href={`mailto:${c.mail}`}>{c.mail}</a></li>))}
@@ -38,4 +38,5 @@ const contacts = [
   .contact a, .links a { text-decoration: none; }
   .contact a:hover, .links a:hover { color: var(--mint); }
   .copy { color: var(--muted); font-size: 13px; margin-top: 36px; }
+  .name { display: block; height: auto; color: #cfc6b6; stroke-width: 3px; }
 </style>
