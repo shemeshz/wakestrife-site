@@ -11,7 +11,7 @@ const steps = [
 ---
 <section id="relay" class="relay">
   <div class="bg" data-depth="0.2">
-    <Image src={chase} alt="" widths={[960, 1600, 2400]} sizes="100vw" />
+    <Image src={chase} alt="" widths={[960, 1600, 2400, 2880]} quality={88} sizes="100vw" />
   </div>
   <div class="veil"></div>
   <div class="wrap top">
@@ -40,7 +40,7 @@ const steps = [
   .path li { position: relative; padding-top: 38px; }
   .node { position: absolute; top: 0; left: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 2px solid var(--mint); box-shadow: 0 0 16px rgb(111 227 200 / .8); }
   .path li:last-child .node { background: var(--mint); }
-  .path h3 { font: 700 30px/1 var(--display); }
+  .path h3 { font: 700 23px/1.1 var(--display); }
   .path p { color: var(--muted); font-size: 15.5px; }
   @media (max-width: 900px) {
     .path { grid-template-columns: 1fr; gap: 26px; }

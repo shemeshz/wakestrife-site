@@ -11,7 +11,8 @@
   --crimson: #c8443f;
   --line: rgb(241 235 223 / 0.1);
   --max: 1240px;
-  --display: 'Barlow Condensed', 'Outfit', system-ui, sans-serif;
+  --display: 'Cinzel', Georgia, serif;
+  --title-shadow: 0 2px 0 rgb(0 0 0 / .35), 0 6px 22px rgb(0 0 0 / .7);
   --head: 'Outfit', system-ui, sans-serif;
   --body: 'Inter', system-ui, sans-serif;
 }
@@ -23,7 +24,8 @@ body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-in
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 h1, h2, h3 { margin: 0 0 .45em; }
-h2 { font: 700 clamp(40px, 6vw, 76px)/.95 var(--display); letter-spacing: -.005em; }
+h2 { font: 700 clamp(32px, 4.6vw, 58px)/1.08 var(--display); letter-spacing: .01em; }
+h2, h3 { text-shadow: var(--title-shadow); }
 h3 { font: 600 22px/1.2 var(--head); }
 p { margin: 0 0 1em; max-width: 64ch; }
 .wrap { max-width: var(--max); margin-inline: auto; padding-inline: max(5vw, 16px); }

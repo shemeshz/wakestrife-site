@@ -27,7 +27,7 @@ const maps = [
     <div class="big">
       {big.map((m) => (
         <article class={`tile rise ${m.accent}`}>
-          <Image src={m.img} alt={m.alt} widths={[640, 1200]} sizes="(max-width: 900px) 100vw, 620px" />
+          <Image src={m.img} alt={m.alt} widths={[640, 1200, 1600]} quality={88} sizes="(max-width: 900px) 100vw, 620px" />
           <div class="over"><p class="sub">{m.sub}</p><h3>{m.name}</h3><p>{m.text}</p></div>
         </article>
       ))}
@@ -52,7 +52,7 @@ const maps = [
   .tile::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgb(8 10 15 / .95) 0%, rgb(8 10 15 / .55) 40%, transparent 75%); }
   .tile.mint { box-shadow: 0 0 0 1px rgb(111 227 200 / .5), 0 20px 60px -30px rgb(111 227 200 / .6); }
   .over { position: relative; z-index: 2; padding: 26px 28px 12px; }
-  .over h3 { font: 700 clamp(36px, 4vw, 50px)/1 var(--display); margin-bottom: 8px; }
+  .over h3 { font: 700 clamp(28px, 3.1vw, 38px)/1.05 var(--display); margin-bottom: 8px; }
   .over p:last-child { color: #c9ced7; }
   .sub { font: 600 14px var(--head); margin-bottom: 6px; }
   .mint .sub { color: var(--mint); } .gold .sub, .small .sub { color: var(--gold); }
@@ -60,10 +60,10 @@ const maps = [
   .small li { padding: 22px 24px 8px; border-radius: 6px; background: var(--bg-3); box-shadow: 0 0 0 1px var(--line); }
   .small li.soon { background: linear-gradient(160deg, rgb(111 227 200 / .1), var(--bg-3) 60%); box-shadow: 0 0 0 1px rgb(111 227 200 / .3); }
   .small li.soon .sub { color: var(--mint); }
-  .small h3 { font: 700 30px/1 var(--display); margin-bottom: 6px; }
+  .small h3 { font: 700 23px/1.1 var(--display); margin-bottom: 6px; }
   .small p:last-child { color: var(--muted); }
   .maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; }
   figure { margin: 0; position: relative; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
   figure img { width: 100%; aspect-ratio: 768 / 340; object-fit: cover; }
-  figcaption { position: absolute; left: 0; bottom: 0; padding: 14px 18px; font: 700 26px/1 var(--display); text-shadow: 0 2px 12px rgb(0 0 0 / .8); }
+  figcaption { position: absolute; left: 0; bottom: 0; padding: 14px 18px; font: 700 20px/1.1 var(--display); text-shadow: 0 2px 12px rgb(0 0 0 / .8); }
 </style>

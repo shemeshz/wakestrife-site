@@ -3,12 +3,13 @@ import { Image, getImage } from 'astro:assets';
 import overlook from '../assets/overlook.jpg';
 import logo from '../assets/logo_wakestrife.png';
 import { site } from '../data/site';
-const poster = await getImage({ src: overlook, width: 1600, format: 'webp' });
+const poster = await getImage({ src: overlook, width: 2560, format: 'webp', quality: 85 });
 ---
 <section class="hero" data-hero>
   <div class="media" data-depth="0.35">
-    <Image src={overlook} alt="" class="still" widths={[960, 1600, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <Image src={overlook} alt="" class="still" widths={[960, 1600, 2400, 2880]} quality={88} sizes="100vw" loading="eager" fetchpriority="high" />
     <video class="loop" autoplay muted loop playsinline preload="auto" poster={poster.src} aria-hidden="true">
+      <source src="/video/overlook_loop_720.mp4" type="video/mp4" media="(max-width: 900px)" />
       <source src="/video/overlook_loop.mp4" type="video/mp4" />
     </video>
   </div>
@@ -38,7 +39,7 @@ const poster = await getImage({ src: overlook, width: 1600, format: 'webp' });
   .inner { position: relative; padding-block: 120px 64px; will-change: transform; }
   h1 { margin: 0 0 12px; }
   .logo { width: min(720px, 88vw); filter: drop-shadow(0 6px 24px rgb(0 0 0 / .6)); animation: rise 1.2s cubic-bezier(.2,.7,.2,1) both; }
-  .tag { font: 700 clamp(26px, 3.4vw, 40px)/1.05 var(--display); color: var(--mint); margin-bottom: 10px; text-shadow: 0 0 18px rgb(111 227 200 / .35); animation: rise 1.2s .15s cubic-bezier(.2,.7,.2,1) both; }
+  .tag { font: 700 clamp(20px, 2.6vw, 30px)/1.2 var(--display); color: var(--mint); margin-bottom: 10px; text-shadow: 0 2px 0 rgb(0 0 0 / .35), 0 4px 18px rgb(0 0 0 / .7), 0 0 18px rgb(111 227 200 / .3); animation: rise 1.2s .15s cubic-bezier(.2,.7,.2,1) both; }
   .pitch { font-size: clamp(17px, 1.6vw, 20px); max-width: 52ch; text-shadow: 0 2px 12px rgb(0 0 0 / .7); animation: rise 1.2s .25s cubic-bezier(.2,.7,.2,1) both; }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 18px; animation: rise 1.2s .35s cubic-bezier(.2,.7,.2,1) both; }
   .meta { color: var(--muted); font-size: 15px; margin: 0; }

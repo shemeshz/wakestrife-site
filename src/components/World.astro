@@ -14,14 +14,14 @@ const factions = [
   <div class="wrap head">
     <div>
       <p class="eyebrow">The world</p>
-      <h2>A world that ended<br />once already.</h2>
+      <h2>A world that<br />ended once<br />already.</h2>
     </div>
     <p class="lead">Long ago humans and machines joined their minds through the Loom. It grew too deep, and its makers silenced it themselves. The Loom is silent, not empty: its energy still leaks from broken conduits as the Wake, and those who carry it, the Runners, move in ways no ordinary body can.</p>
   </div>
   <div class="wrap grid">
     {factions.map((f) => (
       <article class={`card rise ${f.cls}`}>
-        <Image src={f.img} alt={f.alt} widths={[600, 1100]} sizes="(max-width: 900px) 100vw, 620px" />
+        <Image src={f.img} alt={f.alt} widths={[600, 1100, 1400]} quality={88} sizes="(max-width: 900px) 100vw, 620px" />
         <div class="over"><h3>{f.name}</h3><p>{f.text}</p></div>
       </article>
     ))}
@@ -40,9 +40,9 @@ const factions = [
   .settler { box-shadow: 0 0 0 1px rgb(120 170 230 / .35), 0 30px 70px -40px rgb(120 170 230 / .7); }
   .keeper { box-shadow: 0 0 0 1px rgb(200 68 63 / .45), 0 30px 70px -40px rgb(200 68 63 / .8); }
   .over { position: relative; z-index: 2; padding: 28px 30px 14px; }
-  .over h3 { font: 700 clamp(38px, 4.4vw, 56px)/1 var(--display); margin-bottom: 10px; }
+  .over h3 { font: 700 clamp(30px, 3.4vw, 44px)/1.05 var(--display); margin-bottom: 10px; }
   .settler h3 { color: #b9d3f2; } .keeper h3 { color: #f0a29b; }
   .over p { color: #c9ced7; }
-  .note { margin-top: 36px; font: 700 clamp(26px, 3vw, 34px)/1.1 var(--display); color: var(--gold); }
+  .note { text-shadow: var(--title-shadow); margin-top: 36px; font: 700 clamp(20px, 2.3vw, 27px)/1.25 var(--display); color: var(--gold); }
   @media (max-width: 900px) { .head { grid-template-columns: 1fr; gap: 0; } .card { min-height: 440px; } }
 </style>

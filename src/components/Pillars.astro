@@ -25,7 +25,7 @@ const items = [
   <div class="wrap rows">
     {items.map((i, n) => (
       <article class={`row rise ${n % 2 ? 'flip' : ''}`}>
-        <div class="pic"><Image src={i.img} alt={i.alt} widths={[640, 1100, 1600]} sizes="(max-width: 900px) 100vw, 720px" /></div>
+        <div class="pic"><Image src={i.img} alt={i.alt} widths={[640, 1100, 1600]} quality={88} sizes="(max-width: 900px) 100vw, 720px" /></div>
         <div class="txt">
           <p class="label">{i.label}</p>
           <h3>{i.title}</h3>
@@ -46,7 +46,7 @@ const items = [
   .pic img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
   .row:hover .pic img { transform: scale(1.04); }
   .label { font: 600 14px var(--head); color: var(--gold); margin-bottom: 8px; }
-  .txt h3 { font: 700 clamp(34px, 4vw, 48px)/1 var(--display); margin-bottom: 14px; }
+  .txt h3 { font: 700 clamp(26px, 3vw, 36px)/1.08 var(--display); margin-bottom: 14px; }
   .txt p:last-child { color: var(--muted); font-size: 17px; }
   @media (max-width: 900px) { .row { grid-template-columns: 1fr; } .row.flip .pic { order: 0; } }
 </style>
