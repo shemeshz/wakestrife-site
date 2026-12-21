@@ -12,11 +12,11 @@
     "@fontsource/cinzel": "^5.3.1",
     "@fontsource/inter": "^5.3.2",
     "@fontsource/outfit": "^5.3.1",
-    "astro": "^7.5.1"
+    "astro": "^7.5.2"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   },
   "overrides": {
     "css-what": "^8.1.0"
